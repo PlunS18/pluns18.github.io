@@ -33,7 +33,7 @@ const storeLinks = (appStore: string, googlePlay: string) => [
 
 const img = (name: string) => `./assets/${name}`;
 const PLANORA = 'https://planora-self-five.vercel.app';
-const PLANORA_STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'Tailwind CSS 4', 'NestJS', 'Drizzle ORM', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2', 'WebCrypto', 'Docker', 'Vercel', 'Railway', 'Vitest'];
+const PLANORA_STACK = ['Next.js 16', 'React 19', 'TypeScript', 'Three.js', 'React Three Fiber', 'Zustand', 'Tailwind CSS 4', 'NestJS', 'Drizzle ORM', 'PostgreSQL', 'Redis', 'BullMQ', 'Cloudflare R2', 'WebCrypto', 'Python', 'FastAPI', 'OpenCV', 'LLM (Claude / Gemini)', 'Tool calling', 'Docker', 'Vercel', 'Railway', 'Vitest'];
 
 const vi = {
   meta: {
@@ -135,7 +135,7 @@ const vi = {
     {
       slug: 'planora',
       name: 'Planora',
-      tagline: 'Web vẽ nhà 2D/3D ngay trên trình duyệt: vẽ tường tự thành phòng, kéo nội thất thật vào, xem 3D và dạo nhà, chia sẻ cho người khác cùng xem hoặc sửa.',
+      tagline: 'Web vẽ nhà 2D/3D ngay trên trình duyệt: vẽ tường tự thành phòng, nhờ AI vẽ mặt bằng từ mô tả hoặc ảnh bản vẽ và bày nội thất, xem 3D và dạo nhà, chia sẻ cho người khác cùng xem hoặc sửa.',
       company: 'Dự án cá nhân',
       period: '2026',
       role: 'Tự làm toàn bộ (full-stack)',
@@ -154,6 +154,9 @@ const vi = {
         { title: '2D và 3D chung một dữ liệu', body: 'React Three Fiber dựng tường, cửa, sàn, mái từ mặt bằng. Ở 2D, nội thất hiện bằng chính model 3D nhìn từ trên xuống và xoay được tự do.' },
         { title: 'Hoàn tác và lưu an toàn', body: 'Mọi thay đổi là một lệnh thuần nên có undo/redo, kéo thả nhiều bước chỉ thành một bước hoàn tác. Lưu lên server kèm số phiên bản để hai tab không ghi đè lên nhau.' },
         { title: 'Dạo nhà', body: 'Góc nhìn người thứ nhất bằng Pointer Lock, đi bằng WASD, va chạm với tường. Nhắm cửa bằng tâm màn hình rồi bấm F để mở.' },
+        { title: 'AI vẽ mặt bằng', body: 'Mô tả căn nhà hoặc tải ảnh bản vẽ lên, LLM đề xuất các phòng. Server kiểm tra như một kiến trúc sư (phòng chồng nhau, khe hở, cửa giữa hai phòng không chung tường, phòng không đi tới được, cầu thang lệch tầng) và gửi lỗi lại cho model tự sửa, tối đa 4 lần.' },
+        { title: 'Agent bày nội thất', body: 'Vòng lặp tool calling: công cụ place_item từ chối món đồ nằm ngoài phòng, đè lên món khác hoặc chắn cửa và nói rõ lý do, để model đặt lại cho đúng.' },
+        { title: 'Service AI riêng', body: 'Python FastAPI giữ khoá model và làm toàn bộ phần AI; OpenCV nắn ảnh chụp nghiêng, giữ nét tường, bỏ chữ và đường kích thước, đo tỉ lệ từng bức tường. API NestJS đứng trước: đăng nhập, 6 lần gọi mỗi phút, token nội bộ. Đổi được Claude hoặc Gemini, ghi chi phí mỗi lần gọi, có script eval.' },
         { title: 'Kho model không bị tải trộm', body: '684 model nén bằng glTF-Transform rồi mã hoá AES-256-GCM. Trình duyệt chỉ nhận vé ký HMAC sống 60 giây và giải mã trong bộ nhớ bằng WebCrypto.' },
         { title: 'Chia sẻ có phân quyền', body: 'Chủ, người chỉnh sửa, người xem; mời qua email hoặc gửi link. Quyền kiểm tra ở server cho từng request, người không có quyền chỉ thấy 404.' },
         { title: 'Backend NestJS', body: 'Drizzle ORM trên PostgreSQL, Redis cho cache, hàng đợi BullMQ và giới hạn tần suất dùng chung. Khoá advisory của Postgres chống race condition. Đăng nhập không mật khẩu bằng mã gửi qua email.' },
@@ -452,7 +455,7 @@ const en: Content = {
     {
       slug: 'planora',
       name: 'Planora',
-      tagline: 'A 2D/3D home planner in the browser: walls become rooms on their own, real furniture models drop in, view it in 3D or walk through it, and share it to view or edit together.',
+      tagline: 'A 2D/3D home planner in the browser: walls become rooms on their own, AI drafts a floor plan from a description or a drawing and furnishes it, view it in 3D or walk through it, and share it to view or edit together.',
       company: 'Personal project',
       period: '2026',
       role: 'Sole developer (full-stack)',
@@ -471,6 +474,9 @@ const en: Content = {
         { title: 'One model for 2D and 3D', body: 'React Three Fiber builds walls, openings, floors and roofs from the plan. In 2D, furniture is drawn with the real 3D model seen from above and rotates freely.' },
         { title: 'Undo and safe saving', body: 'Every edit is a pure command, so undo/redo is exact and a drag counts as one step. Saves carry a version number so two tabs never overwrite each other.' },
         { title: 'Walk-through', body: 'First-person view with Pointer Lock, WASD movement and wall collision. Aim at a door with the screen centre and press F to open it.' },
+        { title: 'AI floor plans', body: 'Describe the house or upload a drawing and an LLM proposes the rooms. The server checks the layout like an architect (overlaps, gaps, doors between rooms that share no wall, unreachable rooms, misaligned stairs) and sends every problem back for the model to fix, up to four rounds.' },
+        { title: 'Furnishing agent', body: 'A tool-calling loop: place_item rejects a piece that leaves the room, hits another piece or blocks a door, and says why, so the model places it again correctly.' },
+        { title: 'A separate AI service', body: 'Python FastAPI holds the model key and does all AI work; OpenCV straightens tilted photos, keeps wall strokes, drops text and dimension lines and measures every wall. The NestJS API stays in front: sign-in, 6 calls a minute, an internal token. Claude or Gemini is swappable, every call logs its cost, and an eval script measures it.' },
         { title: 'Models that cannot be scraped', body: '684 models compressed with glTF-Transform and encrypted with AES-256-GCM. The browser gets a 60-second HMAC-signed ticket and decrypts in memory with WebCrypto.' },
         { title: 'Sharing with roles', body: 'Owner, editor, viewer; invite by email or by link. Access is checked on the server for every request, and outsiders only ever see 404.' },
         { title: 'NestJS backend', body: 'Drizzle ORM on PostgreSQL, Redis for caching, BullMQ queues and shared rate limits. Postgres advisory locks prevent race conditions. Passwordless sign-in with emailed codes.' },
